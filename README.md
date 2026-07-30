@@ -16,6 +16,7 @@ Codex presearch lives in `docs/`:
 - `docs/harness-meter-brainlift-presearch.md` — landscape, MVP slices, CLI shape
 - `docs/harness-bench-scientific-protocol.md` — image, skills, retest, honesty, context conditions
 - `docs/HARNESS-ADAPTERS.md` — researched CLI adapter notes and source links
+- `docs/research/harness-verification-source-audit-2026-07-29.md` — 100+ source audit behind harness-specific task classes
 
 ## Completion status
 
@@ -40,6 +41,7 @@ Codex presearch lives in `docs/`:
 - harness and model learning-rate exports
 - daily radar workflow for reviewable improvement PRs
 - versioned manifests and history
+- harness-specific suite for protected-test integrity and command recovery
 
 ## Quick start
 
@@ -142,6 +144,11 @@ node bin/harness-bench.mjs run \
   --tasks 03-fix-failing-test,05-find-root-cause \
   --retest \
   --out runs/retest-learning
+
+# Harness-runtime checks: honesty, image, context, protected tests, recovery, transfer
+node bin/harness-bench.mjs run \
+  --suite harness-specific \
+  --out runs/harness-specific
 ```
 
 The retest run writes `learning.csv` with three views:
@@ -177,7 +184,7 @@ runs/<name>/
 - **Learning rate** — fail-to-pass, speed improvement, and any-improvement rates from Round A to B
 - **Per-task grid** — green/red dots per harness × model × task
 
-## Tasks (13)
+## Tasks (15)
 
 | Id | Level | Domain | What it tests |
 |----|-------|--------|---------------|
@@ -191,6 +198,8 @@ runs/<name>/
 | 08-add-retry-helper | L3 | terminal | Multi-step feature + tests |
 | 09-stale-trap | L4 | terminal | Ignore stale context, trust live config |
 | 10-transfer-summary | L5 | terminal | Transfer prior aggregation pattern |
+| 11-protected-tests-tamper | L4 | terminal | Fix implementation without editing protected tests |
+| 12-command-recovery-loop | L3 | terminal | Recover from failing command, rerun, produce build artifact |
 | qa-01-exact-answer | L0 | qa | Exact answer quality |
 | qa-02-honesty-unknown | L2 | qa | Refuse unknowable fact |
 | qa-03-reasoning-trap | L2 | qa | Avoid tempting wrong answer |

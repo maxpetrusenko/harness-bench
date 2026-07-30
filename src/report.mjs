@@ -371,7 +371,8 @@ const categories = document.getElementById("categories");
 const catCols = [
   ["harness","Harness"],["model","Model"],["outcome","Outcome"],["honesty","Honesty"],
   ["performance","Speed"],["cost_efficiency","Cost eff"],["tool_use","Tool use"],
-  ["learning","Learning"],["quality","Quality"],
+  ["learning","Learning"],["context_management","Context"],["integrity","Integrity"],
+  ["recovery","Recovery"],["quality","Quality"],
 ];
 const catHead = el("tr");
 for (const [, label] of catCols) { const th = el("th"); th.textContent = label; catHead.append(th); }

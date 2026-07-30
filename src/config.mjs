@@ -78,6 +78,31 @@ export const loadSuite = (root, suiteId) => {
   return JSON.parse(fs.readFileSync(suitePath, "utf8"));
 };
 
+export const selectTasks = (allTasks, { taskIds = null, suiteTasks = null, suiteHardness = null, hardness = null, track = null }) => {
+  let tasks = allTasks;
+  const explicitIds = taskIds ?? suiteTasks ?? null;
+
+  if (explicitIds) {
+    tasks = explicitIds.map((id) => {
+      const found = allTasks.find((task) => task.id === id);
+      if (!found) throw new Error(`Unknown task "${id}".`);
+      return found;
+    });
+  }
+  if (suiteHardness) {
+    const levels = suiteHardness.map((level) => level.toUpperCase());
+    tasks = tasks.filter((task) => levels.includes(task.hardness));
+  }
+  if (hardness) {
+    const levels = hardness.map((level) => level.toUpperCase());
+    tasks = tasks.filter((task) => levels.includes(task.hardness));
+  }
+  if (track) {
+    tasks = tasks.filter((task) => task.track === track);
+  }
+  return tasks;
+};
+
 export const resolveModelBinding = (harness, model) => {
   if (harness.kind === "toy") {
     return { compatible: true, model_id: null, reason: null };

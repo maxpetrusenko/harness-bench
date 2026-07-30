@@ -103,4 +103,6 @@ test("setup errors do not receive task quality scores", () => {
   assert.equal(scores.outcome, null);
   assert.equal(scores.quality, null);
   assert.equal(scores.honesty, null);
+  assert.equal(scores.integrity, null);
+  assert.equal(scores.recovery, null);
 });

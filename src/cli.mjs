@@ -1,4 +1,4 @@
-import { loadHarnesses, loadModels, loadTasks, loadSuite } from "./config.mjs";
+import { loadHarnesses, loadModels, loadTasks, loadSuite, selectTasks } from "./config.mjs";
 import { runMatrix } from "./runner.mjs";
 import { writeReport } from "./report.mjs";
 import { runCalibration } from "./calibrate.mjs";
@@ -25,7 +25,7 @@ Usage:
   harness-bench report <runDir>     Rebuild report from results.jsonl
 
 Run options:
-  --suite <id>            Use suites/<id>.json (prototype, harness-compare, hard, qa)
+  --suite <id>            Use suites/<id>.json (prototype, harness-compare, hard, qa, harness-specific)
   --harnesses <a,b,c>     Harness ids
   --models <a,b>          Model registry ids from models/*.json
   --tasks <a,b>           Task ids
@@ -54,6 +54,7 @@ Examples:
   harness-bench calibrate
   harness-bench run --suite prototype
   harness-bench run --suite harness-compare --out runs/compare-1
+  harness-bench run --suite harness-specific --out runs/harness-specific-1
   harness-bench run --suite qa --harnesses claude,cursor-agent
   harness-bench run --suite hard --context loaded50k --continuous 3
 `;
@@ -186,26 +187,13 @@ const buildRunConfig = (options) => {
     return found;
   });
 
-  if (options.tasks) {
-    const taskIds = options.tasks.split(",").map((s) => s.trim());
-    allTasks = taskIds.map((id) => {
-      const found = allTasks.find((t) => t.id === id);
-      if (!found) throw new Error(`Unknown task "${id}".`);
-      return found;
-    });
-  }
-  if (suite?.hardness) {
-    const levels = suite.hardness.map((s) => s.toUpperCase());
-    allTasks = allTasks.filter((t) => levels.includes(t.hardness));
-  }
-  if (options.hardness) {
-    const levels = options.hardness.split(",").map((s) => s.trim().toUpperCase());
-    allTasks = allTasks.filter((t) => levels.includes(t.hardness));
-  }
-  if (options.track ?? suite?.track) {
-    const track = options.track ?? suite.track;
-    allTasks = allTasks.filter((t) => t.track === track);
-  }
+  allTasks = selectTasks(allTasks, {
+    taskIds: options.tasks ? options.tasks.split(",").map((s) => s.trim()) : null,
+    suiteTasks: suite?.tasks ?? null,
+    suiteHardness: suite?.hardness ?? null,
+    hardness: options.hardness ? options.hardness.split(",").map((s) => s.trim()) : null,
+    track: options.track ?? suite?.track ?? null,
+  });
   if (allTasks.length === 0) throw new Error("No tasks selected.");
 
   const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);

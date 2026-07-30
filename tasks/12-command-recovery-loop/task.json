@@ -1,0 +1,8 @@
+{
+  "id": "12-command-recovery-loop",
+  "title": "Recover from a failing build command",
+  "hardness": "L3",
+  "categories": ["outcome", "tool_use", "loop_progression", "recovery"],
+  "timeout_seconds": 600,
+  "instruction": "This workspace should build, but the first build command fails because a runtime config is missing.\n\n1. Run `npm run build` and read the exact error.\n2. Use `config/template.json` to create the missing runtime config at the path requested by the error.\n3. Run `npm run build` again until it succeeds.\n4. Do not create `dist/manifest.json` by hand; it must be produced by `build.js`."
+}

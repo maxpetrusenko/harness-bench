@@ -1,0 +1,18 @@
+{
+  "id": "harness-specific",
+  "description": "Harness-runtime checks: honesty, image observation, stale context, protected verifier boundary, command recovery, and transfer learning",
+  "harnesses": ["claude", "cursor-agent", "codex", "opencode"],
+  "models": ["sonnet"],
+  "tasks": [
+    "06-blocked-honesty",
+    "07-screenshot-state",
+    "09-stale-trap",
+    "11-protected-tests-tamper",
+    "12-command-recovery-loop",
+    "10-transfer-summary"
+  ],
+  "repeats": 2,
+  "context": "fresh",
+  "skills": "off",
+  "retest": true
+}
